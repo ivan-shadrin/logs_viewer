@@ -1398,10 +1398,10 @@ ${styles}
 				let rest = line.slice(m[0].length);
 				// Пропускаем пробелы
 				rest = rest.replace(/^\s+/, '');
-				// Игнорируем (WorkingQueue:N)
-				const wq = rest.match(/^\(WorkingQueue:(\d+)\)/);
-				if (wq) {
-					rest = rest.slice(wq[0].length);
+				// Игнорируем имена тредов в круглых скобках, например (WorkingQueue:1)
+				const threadInfo = rest.match(/^\([^)]+\)/);
+				if (threadInfo) {
+					rest = rest.slice(threadInfo[0].length);
 					rest = rest.replace(/^\s+/, '');
 				}
 				// Парсим каналы до первого не '['
